@@ -1,0 +1,5 @@
+# OpenCV-only camera demo. Python 3.10-3.12 is recommended.
+opencv-python>=4.9,<5
+PyYAML>=6.0,<7
+
+

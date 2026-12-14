@@ -1,0 +1,11 @@
+# Replace these example paths with your labelled YOLO dataset paths.
+# Paths are resolved relative to this file by Ultralytics.
+path: .
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: fire
+  1: smoke
+

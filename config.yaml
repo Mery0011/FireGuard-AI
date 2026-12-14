@@ -1,0 +1,38 @@
+model:
+  # Train a model first, then copy the real output to this path.
+  weights: models/best.pt
+  confidence: 0.60
+  iou: 0.45
+  image_size: 640
+  device: auto
+  target_labels: [fire, flame, smoke]
+
+opencv:
+  # Heuristic flame-colour detector used by main.py (no trained model needed).
+  min_area: 600
+  hsv_lower: [0, 110, 170]
+  hsv_upper: [38, 255, 255]
+  min_warm_pixel_ratio: 0.20
+  # Reject warm-lit skin and similar low-saturation orange surfaces.
+  reject_skin_tones: true
+  skin_ycrcb_lower: [0, 133, 77]
+  skin_ycrcb_upper: [255, 173, 127]
+
+video:
+  # 0 = default webcam. For RTSP, prefer the FIREGUARD_SOURCE environment
+  # variable so credentials are not stored in this file.
+  source: 0
+  display: true
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 2.0
+
+alert:
+  confirm_seconds: 3.0
+  min_positive_frames: 8
+  max_detection_gap_seconds: 0.40
+  cooldown_seconds: 10.0
+  audible_bell: true  # Play a system sound on macOS when an alert is emitted.
+  event_log: events/alerts.jsonl
+  save_snapshot: true
+  snapshot_directory: events
+
